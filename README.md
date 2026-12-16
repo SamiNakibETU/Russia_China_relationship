@@ -1,20 +1,12 @@
 # Russia-China Economic Dependency Analysis
 
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Status](https://img.shields.io/badge/status-active-success.svg)
-![Data](https://img.shields.io/badge/data-2017--2024-informational.svg)
-![Methods](https://img.shields.io/badge/methods-VAR%20|%20Event%20Study%20|%20Network-orange.svg)
-![License](https://img.shields.io/badge/license-Academic-yellow.svg)
-
-**Core finding**: HHI=0.40 (extreme concentration). RUS 67.5% exports → CHN, asymmetry 7.2x. Event Study post-2022: +53.6% trade (p<0.001). Russia migrated from European to Asian trade bloc (2017→2023).
+The Herfindahl-Hirschman index (HHI) is 0.40, which counts as extreme concentration (the threshold is 0.25). 67.5% of Russian exports go to China, an asymmetry of 7.2 to 1. The event study finds trade up 53.6% after 2022 (p<0.001). Between 2017 and 2023, Russia moved from the European to the Asian trade bloc.
 
 > Have Western sanctions caused irreversible structural dependency of Russia on China?
 
-[🌐 Dashboard](https://saminakibetu.github.io/Russia_China_relationship/reports/dashboard.html) · [Executive Summary](reports/EXECUTIVE_SUMMARY.md) · [Notebooks](notebooks/)
+[Dashboard](https://saminakibetu.github.io/Russia_China_relationship/reports/dashboard.html) · [Executive summary](reports/EXECUTIVE_SUMMARY.md) · [Notebooks](notebooks/)
 
----
-
-## Visual Evidence
+## Figures
 
 | Figure                        | Caption                                                      |
 | ----------------------------- | ------------------------------------------------------------ |
@@ -24,8 +16,6 @@
 | network_communities_2017_2023 | RUS 2017: European bloc. RUS 2023: Asian bloc (incl. CHN).   |
 | mdi_timeline                  | MDI: 2.67%–7.98% (mean 3.89%). Carnegie ~300 M$/mo dual-use. |
 | crink_network_graph           | CHN→RUS 245 Bn. Total CRINK: 300 Bn.                         |
-
----
 
 ## Analysis
 
@@ -38,9 +28,7 @@
 | 05       | MDI              | 32 mo        | 2.67–7.98%           | Carnegie categories      |
 | 06       | Asymmetry        | 7 dyads      | CHN→RUS 245 Bn       | IRN-RUS 4.38             |
 
----
-
-## Data Sources
+## Data sources
 
 | Source             | Period    | Description               |
 | ------------------ | --------- | ------------------------- |
@@ -54,15 +42,11 @@
 
 Processed: `russia_china_dependency/02_processed_data/`.
 
----
-
 ## Methodology
 
-- VAR(2) en dlog. Ordering: Brent → USD/RUB → USD/CNY → Exp RUS→CHN.
+- VAR(2) in log differences. Ordering: Brent → USD/RUB → USD/CNY → Exp RUS→CHN.
 - Event Study: phase dummies, ref baseline <−6 mo. OLS, Brent+USD/RUB controls.
 - Louvain: edge weight = trade value. Modularity by year.
-
----
 
 ## Limitations
 
@@ -70,8 +54,6 @@ Processed: `russia_china_dependency/02_processed_data/`.
 - Post-2022 RUS data: mirror gap CHN-RUS up to −15% (2020).
 - DiD SUTVA: sanctions spill to control (IND, TUR).
 - Louvain: modularity varies with edge weights.
-
----
 
 ## Setup
 
@@ -91,4 +73,4 @@ Run notebooks in order from `notebooks/`:
 
 - Code: MIT
 - Reports/figures: CC BY 4.0
-- Data sources: original licenses (see `russia_china_dependency/01_raw_data/` if SOURCES.md present)
+- Data sources: original licenses of each provider, listed in the table above
